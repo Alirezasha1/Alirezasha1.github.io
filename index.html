@@ -1,9 +1,77 @@
-<html>
-
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>تست سرعت عمل | جشنوارهٔ حرکت</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
 <body>
-  <h1>ALIREZA</h1>
-  <p>Welcome to my website!</p>
-  <img src="https://content.codecademy.com/articles/github-pages-via-web-app/happy-ice-cream.gif" />
+  <div class="shell">
+    <header class="masthead">
+      <div class="identity">
+        <img class="logo" id="association-logo" src="logo/white.png" alt="لوگوی انجمن" width="64" height="64">
+        <div><strong>جشنوارهٔ حرکت</strong><p>انجمن علمی دانشجویی مهندسی کامپیوتر</p></div>
+      </div>
+      <div class="header-actions">
+        <span class="format">۱۰ حرف در هر دور</span>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">تم روشن</button>
+      </div>
+    </header>
+    <main class="layout">
+      <section class="game panel" aria-labelledby="title">
+        <div class="game-header">
+          <div><h1 id="title">تست سرعت عمل</h1><p>به‌محض دیدن هر حرف، کلید آن را بزن.</p></div>
+          <span class="step" id="step" dir="ltr">00 / 10</span>
+        </div>
+        <div class="arena" id="arena" data-mode="idle">
+          <div class="arena-grid" aria-hidden="true"></div>
+          <span class="corner top-right" aria-hidden="true"></span><span class="corner bottom-left" aria-hidden="true"></span>
+          <div class="prompt" id="prompt" aria-hidden="true">+</div>
+          <div class="result" id="result" hidden>
+            <div class="score"><strong id="score">۰</strong><span> از ۱۰۰</span></div>
+            <p id="rank"></p>
+            <dl class="stats">
+              <div><dt>درست</dt><dd id="correct"></dd></div>
+              <div><dt>غلط</dt><dd id="wrong"></dd></div>
+              <div><dt>بی‌پاسخ</dt><dd id="missed"></dd></div>
+              <div><dt>میانگین واکنش</dt><dd id="reaction"></dd></div>
+            </dl>
+          </div>
+          <div class="meter" id="meter" aria-hidden="true"></div>
+        </div>
+        <ol class="tiles" id="tiles" aria-label="پاسخ‌ها" dir="ltr"></ol>
+        <div class="controls">
+          <form id="start-form">
+            <label class="visually-hidden" for="player">نام یا لقب</label>
+            <input id="player" placeholder="نام یا لقب" maxlength="32" autocomplete="off" required autofocus>
+            <label class="difficulty-label" for="difficulty">درجهٔ سختی</label>
+            <select id="difficulty">
+              <option value="easiest">آسان‌ترین · ۱٫۵ ثانیه</option>
+              <option value="easy" selected>آسان · ۱ ثانیه</option>
+              <option value="medium">متوسط · ۰٫۷ ثانیه</option>
+              <option value="hard">سخت · ۰٫۵ ثانیه</option>
+            </select>
+            <button id="start" class="primary" disabled>شروع</button>
+          </form>
+          <button id="retry" class="primary" hidden>تلاش دوباره برای ثبت</button>
+          <button id="restart" hidden>شروع مجدد</button>
+          <button id="stop" class="stop" hidden>توقف</button>
+        </div>
+        <p id="status" class="status" role="status"></p>
+      </section>
+      <aside class="records panel" aria-labelledby="records-title">
+        <div class="records-header"><h2 id="records-title">رکوردهای <span id="ranking-level">آسان</span></h2><span id="player-count"></span></div>
+        <div class="record-labels" aria-hidden="true"><span>رتبه</span><span>بازیکن</span><span>امتیاز</span></div>
+        <div class="records-window" id="records-window" tabindex="0" role="region" aria-labelledby="records-title">
+          <ol id="records-list" class="records-list"></ol>
+          <p id="records-empty">هنوز رکوردی ثبت نشده.</p>
+        </div>
+      </aside>
+    </main>
+  </div>
 </body>
-
 </html>
