@@ -144,7 +144,9 @@ function calculateRound(letters, userAnswers, diff) {
 
   const correct = correctTimes.length;
   const totalMs = correctTimes.reduce((sum, ms) => sum + ms, 0);
-  const pointsMilli = correct * 10000 -return {
+  const pointsMilli = correct * 10000 - Math.floor((speedBonus * totalMs) / windowMs);
+
+  return {
     points_milli: pointsMilli,
     correct,
     wrong,
@@ -195,7 +197,7 @@ function setTile(index, kind) {
   const [symbol, label] = markers[kind];
   tile.dataset.state = kind;
   tile.textContent = symbol;
-  tile.setAttribute('aria-label', ${formatNumber.format(index + 1)}، ${label});
+  tile.setAttribute('aria-label', `${formatNumber.format(index + 1)}، ${label}`);
   tile.title = label;
 }
 
@@ -254,10 +256,10 @@ function renderRanking() {
     const row = document.createElement('li');
     row.className = 'record-row';
     if (rank <= 3) row.dataset.podium = rank;
-    const columns = [formatNumber.format(rank), name, ${formatScore.format(score)}٪];
+    const columns = [formatNumber.format(rank), name, `${formatScore.format(score)}٪`];
     ['rank', 'name', 'score'].forEach((column, index) => {
       const cell = document.createElement(index === 1 ? 'bdi' : 'span');
-      cell.className = record-${column};
+      cell.className = `record-${column}`;
       cell.textContent = columns[index];
       if (index === 1) cell.title = name;
       row.append(cell);
@@ -266,7 +268,7 @@ function renderRanking() {
   });
   recordsList.replaceChildren(rows);
   recordsEmpty.hidden = ranking.length > 0;
-  get('player-count').textContent = ranking.length ? ${formatNumber.format(ranking.length)} بازیکن : '';
+  get('player-count').textContent = ranking.length ? `${formatNumber.format(ranking.length)} بازیکن` : '';
 }
 
 function save() {
@@ -280,8 +282,9 @@ function save() {
       difficulty: round.difficulty,
       window_ms: round.window_ms,
       ...stats,
-    }; Math.floor((speedBonus * totalMs) / windowMs);
-const existing = getLocalRecords();
+    };
+
+    const existing = getLocalRecords();
     if (!existing.some((r) => r.id === record.id)) {
       existing.push(record);
       saveLocalRecords(existing);
@@ -297,11 +300,11 @@ const existing = getLocalRecords();
     renderRanking();
 
     get('score').textContent = formatScore.format(score);
-    get('rank').textContent = رتبهٔ بازیکن: ${formatNumber.format(rank)};
+    get('rank').textContent = `رتبهٔ بازیکن: ${formatNumber.format(rank)}`;
     ['correct', 'wrong', 'missed'].forEach((key) => {
       get(key).textContent = formatNumber.format(record[key]);
     });
-    get('reaction').textContent = record.mean_ms === null ? '—' : ${formatNumber.format(Math.round(record.mean_ms))} میلی‌ثانیه;
+    get('reaction').textContent = record.mean_ms === null ? '—' : `${formatNumber.format(Math.round(record.mean_ms))} میلی‌ثانیه`;
     prompt.hidden = true;
     result.hidden = false;
     mode('result', 'نتیجه ثبت شد.');
@@ -340,7 +343,7 @@ function advance(now) {
     current = index;
     shownAt = now;
     prompt.textContent = round.letters[index];
-    step.textContent = ${String(index + 1).padStart(2, '0')} / 10;
+    step.textContent = `${String(index + 1).padStart(2, '0')} / 10`;
     setTile(index, 'active');
     const [animation] = meter.getAnimations();
     if (animation) {
@@ -362,22 +365,22 @@ form.addEventListener('submit', (event) => {
   const [windowMs] = DIFFICULTIES[selectedDiff];
 
   round = {
-    id: ${Date.now()}-${Math.random().toString(16).slice(2)},
+    id: `${Date.now()}-${Math.random().toString(16).slice(2)}`,
     name,
     difficulty: selectedDiff,
     letters: generateLetters(),
     window_ms: windowMs,
   };
 
-  meter.style.setProperty('--answer-window', ${round.window_ms}ms);
+  meter.style.setProperty('--answer-window', `${round.window_ms}ms`);
   answers = Array(tiles.length).fill(null);
   mode('countdown', 'آماده شوید.');
   frame = requestAnimationFrame(advance);
 });
 
 window.addEventListener('keydown', (event) => {
-  if (state !== 'playing'  event.repeat  event.ctrlKey  event.altKey  event.metaKey) return;
-  if (!/^Key[A-Z]$/.test(event.code)  current < 0  answers[current] !== null) return;
+  if (state !== 'playing' || event.repeat || event.ctrlKey || event.altKey || event.metaKey) return;
+  if (!/^Key[A-Z]$/.test(event.code) || current < 0 || answers[current] !== null) return;
   const elapsed = event.timeStamp - shownAt;
   const deadline = gameAt + (current + 1) * round.window_ms;
   if (elapsed < 0 || event.timeStamp >= deadline) return;
@@ -397,6 +400,7 @@ window.addEventListener('pagehide', halt);
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) halt();
 });
+
 function refreshRankingDisplay() {
   rankingRevision += 1;
   recordsWindow.scrollTop = 0;
